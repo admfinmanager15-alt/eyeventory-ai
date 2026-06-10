@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eyeventory AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="authView" class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-header">
+          <p class="eyebrow">SaaS • Optique intelligente</p>
+          <h1>Eyeventory AI</h1>
+          <p>Connectez-vous pour gérer votre inventaire avec intelligence.</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button id="showLoginBtn" class="tab-btn active" type="button">Connexion</button>
+          <button id="showSignupBtn" class="tab-btn" type="button">Créer un compte</button>
+        </div>
+
+        <p class="demo-note">
+          Accès administrateur de démonstration : <strong>demo@eyeventory.ai</strong> / <strong>demo123</strong>
+        </p>
+
+        <form id="loginForm" class="auth-form">
+          <label>
+            Email
+            <input name="email" type="email" required placeholder="vous@entreprise.com" />
+          </label>
+          <label>
+            Mot de passe
+            <input name="password" type="password" required placeholder="••••••••" />
+          </label>
+          <button type="submit" class="primary-btn full-width">Se connecter</button>
+        </form>
+
+        <form id="signupForm" class="auth-form hidden">
+          <label>
+            Nom complet
+            <input name="name" required placeholder="Awa Diop" />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" required placeholder="vous@entreprise.com" />
+          </label>
+          <label>
+            Mot de passe
+            <input name="password" type="password" required placeholder="Minimum 6 caractères" />
+          </label>
+          <button type="submit" class="primary-btn full-width">Créer le compte</button>
+        </form>
+
+        <p id="authMessage" class="auth-message"></p>
+      </div>
+    </div>
+
+    <div id="appView" class="app-shell hidden">
+      <aside class="sidebar">
+        <div>
+          <p class="eyebrow">SaaS • Optique intelligente</p>
+          <h1>Eyeventory AI</h1>
+          <p class="sidebar-text">
+            Une plateforme pensée pour suivre vos montures, automatiser l’inventaire
+            et réduire les erreurs humaines.
+          </p>
+        </div>
+
+        <div class="sidebar-card">
+          <h3>Actions rapides</h3>
+          <button id="scanBtn" class="primary-btn" type="button">Scanner une monture</button>
+          <label class="file-btn">
+            <span>Importer un inventaire</span>
+            <input id="importInput" type="file" accept="application/json" />
+          </label>
+          <button id="exportBtn" class="ghost-btn" type="button">Exporter en JSON</button>
+          <button id="logoutBtn" class="ghost-btn" type="button">Déconnexion</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Version professionnelle</p>
+            <h2>Gestion d’inventaire optique</h2>
+          </div>
+          <div class="topbar-actions">
+            <div class="view-switch">
+              <button id="dashboardBtn" class="view-btn active" type="button">Tableau de bord</button>
+              <button id="inventoryBtn" class="view-btn" type="button">Inventaire</button>
+              <button id="adminBtn" class="view-btn hidden" type="button">Administration</button>
+            </div>
+            <div class="user-pill" id="userPill">Utilisateur connecté</div>
+          </div>
+        </header>
+
+        <section id="dashboardPanel" class="panel dashboard-panel">
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="dashboard-grid">
+            <div class="panel-inner">
+              <h3>Rapport rapide</h3>
+              <p id="dashboardSummary" class="dashboard-summary"></p>
+              <ul id="dashboardList" class="dashboard-list"></ul>
+            </div>
+            <div class="panel-inner">
+              <h3>État des stocks</h3>
+              <ul id="stockAlertList" class="dashboard-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="inventoryPanel" class="content-grid hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Ajouter ou modifier un produit</h3>
+              <button id="resetFormBtn" class="ghost-btn" type="button">Effacer</button>
+            </div>
+            <form id="productForm" class="form-grid">
+              <input type="hidden" name="id" />
+              <label>
+                Nom du produit
+                <input name="name" required placeholder="Monture Alpha" />
+              </label>
+              <label>
+                SKU / Code
+                <input name="sku" required placeholder="ALPHA-001" />
+              </label>
+              <label>
+                Catégorie
+                <input name="category" placeholder="Lunettes de vue" />
+              </label>
+              <label>
+                Marque
+                <input name="brand" placeholder="Ray-Ban" />
+              </label>
+              <label>
+                Quantité
+                <input name="stock" type="number" min="0" required value="1" />
+              </label>
+              <label>
+                Prix unitaire
+                <input name="price" type="number" min="0" step="0.01" value="0" />
+              </label>
+              <label>
+                Emplacement
+                <input name="location" placeholder="Étagère A2" />
+              </label>
+              <label>
+                Statut
+                <select name="status">
+                  <option value="Disponible">Disponible</option>
+                  <option value="Faible stock">Faible stock</option>
+                  <option value="En réapprovisionnement">En réapprovisionnement</option>
+                </select>
+              </label>
+              <label class="full-width">
+                Notes
+                <textarea name="notes" rows="3" placeholder="Détails utiles..."></textarea>
+              </label>
+              <button type="submit" class="primary-btn full-width">Enregistrer</button>
+            </form>
+
+            <div class="image-panel">
+              <div class="panel-header compact">
+                <h3>Reconnaissance d’image</h3>
+              </div>
+              <label class="file-btn image-upload">
+                <span>Importer une photo de monture</span>
+                <input id="imageInput" type="file" accept="image/*" />
+              </label>
+              <div id="imagePreviewBox" class="image-preview-box hidden">
+                <img id="imagePreview" alt="Aperçu de monture" />
+                <p id="imageHint" class="image-hint"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Inventaire actuel</h3>
+              <div class="controls">
+                <input id="searchInput" type="search" placeholder="Rechercher" />
+                <select id="categoryFilter">
+                  <option value="">Toutes catégories</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Produit</th>
+                    <th>SKU</th>
+                    <th>Stock</th>
+                    <th>Prix</th>
+                    <th>Emplacement</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="productTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="adminPanel" class="panel admin-panel hidden">
+          <div class="panel-header">
+            <h3>Panneau d’administration</h3>
+            <button id="replenishBtn" class="primary-btn" type="button">Réapprovisionner les stocks faibles</button>
+          </div>
+          <div class="admin-grid">
+            <div class="panel-inner">
+              <h3>Utilisateurs</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Rôle</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersTable"></tbody>
+              </table>
+            </div>
+            <div class="panel-inner">
+              <h3>Activités récentes</h3>
+              <ul id="adminActivityList" class="dashboard-list"></ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
