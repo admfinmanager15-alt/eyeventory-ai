@@ -15,9 +15,10 @@ Le site est déjà prêt pour un déploiement statique sur :
 - Vercel.
 
 ### Option 1 : GitHub Pages
-1. Créez un dépôt GitHub.
-2. Poussez le contenu du dossier actuel.
-3. Dans les paramètres du dépôt, activez GitHub Pages sur la branche principale.
+1. Assurez-vous que le dépôt distant existe bien et pointe vers le bon repository GitHub.
+2. Poussez la branche principale du projet vers GitHub.
+3. Dans les paramètres du dépôt, activez GitHub Pages avec la source “GitHub Actions”.
+4. Le workflow présent dans [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) déploiera automatiquement le site à chaque push sur la branche main.
 
 ### Option 2 : Netlify
 1. Connectez votre dépôt Netlify.

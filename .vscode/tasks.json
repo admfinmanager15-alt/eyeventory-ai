@@ -1,0 +1,30 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Test task",
+			"type": "shell",
+			"command": "echo test > task_output.txt",
+			"problemMatcher": []
+		},
+		{
+			"label": "publish-check",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"echo test > publish_check.txt"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "publish-check-2",
+			"type": "shell",
+			"command": "cmd /c echo test > publish_check_2.txt",
+			"problemMatcher": []
+		}
+	]
+}
